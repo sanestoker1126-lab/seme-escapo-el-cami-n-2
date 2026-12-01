@@ -73,7 +73,7 @@ test('V56: renderer uses visible world clip and original background sequence', (
 
 test('V56: PWA precaches new files and invalidates V55 cache', () => {
   const sw = read('sw.js'), html = read('Se_Me_Fue_El_Camion.html');
-  assert.match(sw, /camion-v58-1-phase4-parallax-real-v582-cache/);
+  assert.match(sw, /camion-v58-1-phase4-parallax-real-v582-dialogos-20261119/);
   for (const [asset, v] of [
     ['css/toxifamilia_style.css', '58.1'],
     ['js/core/toxifamilia_style.js', '58.1']

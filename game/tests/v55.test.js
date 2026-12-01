@@ -37,6 +37,6 @@ test('V55: el renderizado usa recorte visible, y el service worker incluye los S
  assert.match(r,/const sx = \(x1 - dx\) \* iw \/ dw/);
  assert.match(r,/drawRealParallax\(G, V, sc, 5, 6\)/);
  assert.match(sw,/\.\.\.NINA_VARIANTS,\.\.\.PARALLAX/);
- assert.match(sw,/camion-v58-1-phase4-parallax-real-v582-cache/);
+ assert.match(sw,/camion-v58-1-phase4-parallax-real-v582-dialogos-20261119/);
  assert.match(main,/R\.PARALLAX_LAYERS/);
 });

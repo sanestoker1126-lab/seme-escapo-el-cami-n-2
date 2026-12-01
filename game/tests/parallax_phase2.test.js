@@ -8,7 +8,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 test('Fase 2: activa las capas ambientales terrestres existentes y registra los SVG nuevos', () => {
   const render = read('js/app/render.js'), sw = read('sw.js');
   const manifest = JSON.parse(read('assets/parallax/manifest.json'));
-  assert.match(sw, /const CACHE='camion-v58-1-phase4-parallax-real-v582-cache'/);
+  assert.match(sw, /const CACHE='camion-v58-1-phase4-parallax-real-v582-dialogos-20261119'/);
   assert.match(sw, /const PARALLAX_REAL=.*assets\/parallax\/real_v582\//);
   assert.match(sw, /js\/app\/parallax_real_v582\.js\?v=58\.1/);
   assert.match(render, /03_ambiente\.webp/);

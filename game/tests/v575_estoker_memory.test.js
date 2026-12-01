@@ -50,7 +50,7 @@ test('V57.5: la cinemática narra la visita previa y la leyenda, se puede saltar
 
 test('V57.5: secuencias y storyboard precargados correctamente en PWA',()=>{
  const sw=read('sw.js'),html=read('Se_Me_Fue_El_Camion.html');
- assert.ok(sw.includes('camion-v58-1-phase4-parallax-real-v582-cache'));
+ assert.ok(sw.includes('camion-v58-1-phase4-parallax-real-v582-dialogos-20261119'));
  for(const s of ['js/app/marine_intro.js?v=58.1','js/app/estoker_anim_data.js?v=58.1','css/marine_intro.css?v=58.1'])assert.ok(sw.includes(s));
  assert.ok(html.indexOf('estoker_anim_data.js?v=58.1')<html.indexOf('marine_intro.js?v=58.1'));
  for(const name of ['caminar_estoker','explicar_estoker','caminar_con_sofia','conversacion_con_sofia'])assert.ok(sw.includes(name));

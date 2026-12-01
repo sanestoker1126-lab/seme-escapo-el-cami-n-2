@@ -48,7 +48,7 @@ test('Pies alineados con suelo y movimientos lentos independientes de la física
 });
 
 test('Caché PWA y versión incluyendo nuevos fondos',()=>{
- assert.match(sw,/camion-v58-1-phase4-parallax-real-v582-cache/);
+ assert.match(sw,/camion-v58-1-phase4-parallax-real-v582-dialogos-20261119/);
  assert.match(sw,/CINEMATIC_ISLAND/);
  assert.match(sw,/assets\/cinematic\/isla_tierra_firme\/calle_llegada\.webp/);
  assert.match(sw,/assets\/cinematic\/isla_tierra_firme\/isla_recuerdo\.webp/);
