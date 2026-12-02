@@ -42,7 +42,7 @@ test('corriente vertical empuja solo dentro de su banda, al salir vuelve neutral
  assert.equal(P.current,null);
 });
 test('depredadores R1: encuentros repartidos y no causan daño antes del aviso',()=>{
- const W=world(),counts=Object.groupBy(W.foes,f=>f.kind);
+ const W=world(),counts=W.foes.reduce((o,f)=>((o[f.kind]||=[]).push(f),o),{});
  assert.ok(counts.piranha.length>=5,'más pirañas');
  assert.ok(counts.shark.length>=4,'más tiburones');
  assert.equal(counts.poseidon.length,1,'un solo jefe');

@@ -39,8 +39,10 @@ test('Estoker cuenta la leyenda y las bestias permanecen dentro de la visión su
 });
 
 test('Pies alineados con suelo y movimientos lentos independientes de la física',()=>{
- assert.match(intro,/SOFIA_STEP_MS=270/);
- assert.match(intro,/ESTOKER_WALK_SLOW=1\.9/);
+ assert.match(intro,/SOFIA_STEP_MS=180/);
+ // V58.1: Estoker ya no usa un factor lento propio; camina con el mismo ciclo de 6 pasos que Sofía.
+ assert.match(intro,/const WALK_CYCLE_MS=SOFIA_STEP_MS\*6/);
+ assert.match(intro,/MOTION\.frameAtPhase\(anims\(\)\[s\.estoker\],walkTime,WALK_CYCLE_MS\)/);
  assert.match(intro,/setFeetOnGround\(sofiaBox,src\)/);
  assert.match(intro,/setFeetOnGround\(estokerBox,est\)/);
  assert.match(css,/--marine-ground-line:30%/);

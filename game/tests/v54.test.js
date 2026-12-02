@@ -9,11 +9,14 @@ const BASE = path.join(__dirname, '..');
 
 test('V54: cada mundo triplica su recorrido vertical y ensancha el mapa sin duplicar inicio/meta', () => {
   for (const m of [NS.LEVELS.SUBMARINO_MAP, NS.LEVELS.ESPACIAL_MAP]) {
-    assert.equal(m.width, 940);
-    assert.equal(m.height, 3072);
+    // V54 triplica la altura (940×3072); la continuación lateral V58 añade un segundo recorrido a la derecha.
+    assert.equal(m.expansion.sourceWidth, 940);
+    assert.equal(m.expansion.sourceHeight, 3072);
+    assert.equal(m.width, m.expansion.offsetX + 940);
+    assert.equal(m.height, m.expansion.offsetY + 3072);
     assert.equal(m.surfaces.filter(p => p.start).length, 1);
     assert.equal(m.surfaces.filter(p => p.exit).length, 1);
-    assert.equal(m.gems.length, 39);
+    assert.equal(m.gems.length, 39 * 2, '39 cristales por recorrido');
     assert.ok(m.surfaces.every(p => p.x1 >= 0 && p.x2 <= m.width && p.y >= 0 && p.y <= m.height));
     assert.ok(m.gems.every(g => g.x >= 0 && g.x <= m.width && g.y >= 0 && g.y <= m.height));
   }

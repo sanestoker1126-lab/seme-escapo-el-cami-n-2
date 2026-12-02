@@ -151,18 +151,26 @@ test('datos: el lago del Parque es profundo y la pila de la Plaza es agua baja; 
 });
 
 test('atlas de nado: cuadros dentro de la hoja, cada estado de nado tiene animación y la hoja se precarga', () => {
+  // V58.1: el juego carga sofia_swim_override.js después de art_data.js; ese es el atlas que usa el render.
+  require(path.join(ROOT, 'js', 'app', 'sofia_swim_override.js'));
   const S = NS.ART.SWIM;
-  assert.ok(S && S.sheet && fs.existsSync(path.join(ROOT, S.sheet)), 'hoja del atlas');
-  const buf = fs.readFileSync(path.join(ROOT, S.sheet));
-  const SW = buf.readUInt32BE(16), SH = buf.readUInt32BE(20);
+  const size = (rel) => {
+    assert.ok(rel && fs.existsSync(path.join(ROOT, rel)), 'hoja del atlas: ' + rel);
+    const buf = fs.readFileSync(path.join(ROOT, rel));
+    return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+  };
+  // Igual que render.js: 'strike' usa attackSheet; el resto, playerSheet (o sheet).
+  const sheetOf = (n) => n === 'strike' ? S.attackSheet : (S.playerSheet || S.sheet);
   for (const [n, a] of Object.entries(S.anims)) {
+    const [SW, SH] = size(sheetOf(n));
     assert.ok(a.frames.length >= 1 && a.fps > 0 && a.scale > 0.8 && a.scale < 2.5, n);
     for (const [x, y, w, h, ax, ay] of a.frames) {
       assert.ok(x >= 0 && y >= 0 && x + w <= SW && y + h <= SH, `${n}: cuadro fuera de la hoja`);
       assert.ok(Number.isFinite(ax) && Number.isFinite(ay) && ay >= 0 && ay <= h + 1, `${n}: ancla`);
     }
   }
-  for (const [n, r] of Object.entries(S.fx)) assert.ok(r[0] + r[2] <= SW && r[1] + r[3] <= SH, 'efecto ' + n);
+  const [FW, FH] = size(S.fxSheet || S.sheet);
+  for (const [n, r] of Object.entries(S.fx)) assert.ok(r[0] + r[2] <= FW && r[1] + r[3] <= FH, 'efecto ' + n);
   const render = fs.readFileSync(path.join(ROOT, 'js', 'app', 'render.js'), 'utf8');
   const map = render.match(/const SWIM_STATE = (\{[\s\S]*?\});/)[1];
   for (const anim of [...map.matchAll(/'(\w+)'/g)].map((m) => m[1])) assert.ok(S.anims[anim], 'animación usada por el render: ' + anim);
@@ -171,7 +179,7 @@ test('atlas de nado: cuadros dentro de la hoja, cada estado de nado tiene animac
     assert.ok(physics.includes(`'${st}'`) && new RegExp(`\\b${st}:`).test(map), 'estado ' + st + ' (física → render)');
   }
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.ok(sw.includes(S.sheet), 'el service worker precarga el atlas de nado');
+  for (const sheet of new Set([S.sheet, S.playerSheet, S.attackSheet, S.fxSheet].filter(Boolean))) assert.ok(sw.includes(sheet), 'el service worker precarga ' + sheet);
 });
 
 test('bucear esquiva: un murciélago encima no daña a Sofía sumergida, pero sí en la superficie (control)', () => {

@@ -162,7 +162,8 @@ test('plataformas visibles: solo se ocultan las que el fondo trae pintadas; jefe
     if (sc.artPainted) assert.ok(surf.every((p) => p.hidden), sc.id + ': cornisas pintadas en el fondo');
     else assert.ok(surf.every((p) => !p.hidden && p.draw), sc.id + ': cornisas dibujadas por el juego');
   }
-  assert.ok(W.scenes.filter((s) => s.artPainted).map((s) => s.id).join() === 'escuela,portales');
+  // Desde los fondos overhaul (webp) ningún nivel declara art: 'painted'; todas las cornisas las dibuja el juego.
+  assert.deepEqual(W.scenes.filter((s) => s.artPainted).map((s) => s.id), NS.LEVELS.LEVEL_SEQUENCE.filter((d) => d.art === 'painted').map((d) => d.id));
   for (const f of W.foes.filter((q) => q.isBoss)) {
     const arena = f.arena;
     assert.ok(arena && arena.w >= 200, f.id + ': arena amplia (' + (arena && arena.w.toFixed(0)) + ' u)');

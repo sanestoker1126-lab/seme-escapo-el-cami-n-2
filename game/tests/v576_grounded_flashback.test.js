@@ -34,8 +34,10 @@ test('V57.6: Sofía y Estoker tienen anclas medidas de los PNG reales',()=>{
 
 test('V57.6: el paseo usa paso lento, desplazamiento sincronizado y suelo único',()=>{
   const intro=read('js/app/marine_intro.js'),css=read('css/marine_intro.css');
-  assert.match(intro,/SOFIA_STEP_MS=270/);
-  assert.match(intro,/ESTOKER_WALK_SLOW=1\.9/);
+  assert.match(intro,/SOFIA_STEP_MS=180/);
+  // V58.1: Estoker ya no usa un factor lento propio; camina con el mismo ciclo de 6 pasos que Sofía.
+  assert.match(intro,/const WALK_CYCLE_MS=SOFIA_STEP_MS\*6/);
+  assert.match(intro,/MOTION\.frameAtPhase\(anims\(\)\[s\.estoker\],walkTime,WALK_CYCLE_MS\)/);
   assert.match(intro,/pastWalk:\{moveMs:9500/);
   assert.match(intro,/setFeetOnGround\(sofiaBox,src\)/);
   assert.match(intro,/setFeetOnGround\(estokerBox,est\)/);
@@ -54,7 +56,7 @@ test('V57.6: PWA y HTML incluyen la corrección de pies antes de la cinemática'
   assert.ok(html.indexOf('marine_feet.js?v=58.1')<html.indexOf('marine_intro.js?v=58.1'));
   const handlers={};let files=[];
   const sandbox={self:{addEventListener:(evt,cb)=>{handlers[evt]=cb;},skipWaiting:()=>{}},
-    caches:{open:async()=>({addAll:async a=>{files=a;}})},Promise};
+    caches:{open:async()=>({addAll:async a=>{files=a;},add:async()=>{}})},Promise};
   vm.runInNewContext(sw,sandbox);
   let promise;
   handlers.install({waitUntil:p=>{promise=p;}});

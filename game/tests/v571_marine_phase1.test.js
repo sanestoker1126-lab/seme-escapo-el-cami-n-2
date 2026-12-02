@@ -29,9 +29,12 @@ test('Marino fase1: isla seca, océano amplio, física de inmersión y salida in
  const P=NS.Physics.createPlayer(W.checkpoints[0].x,W.checkpoints[0].y);
  P.ground=W.checkpoints[0].plat;
  let entered=false,left=false,landed=false;
- // Descender desde la isla hasta la plataforma inferior requiere ~18.4 s.
- for(let i=0;i<1200;i++){
-  const events=NS.Physics.stepPlayer(P,W,{right:i<50,downHeld:i>=50},1/60,[]);
+ // Con la continuación lateral el mar es más profundo: descender requiere ~31 s y, en el último tramo,
+ // nadar a la derecha hasta la plataforma de salida del segundo recorrido.
+ const exit=W.scenes[0].exitPlatform,mid=(exit.x1+exit.x2)/2;
+ for(let i=0;i<2400;i++){
+  const steer=!!P.water&&P.y>exit.y-600&&P.x<mid;
+  const events=NS.Physics.stepPlayer(P,W,{right:i<50||steer,downHeld:i>=50},1/60,[]);
   entered ||=events.some(e=>e.type==='waterEnter');
   left ||=events.some(e=>e.type==='waterExit'&&e.zone.kind==='marino');
   landed ||=P.ground===W.scenes[0].exitPlatform;
