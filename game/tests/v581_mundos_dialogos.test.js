@@ -52,3 +52,14 @@ test('Sofía, Luna y Morita tienen frases por mundo y las tablas cubren a todos 
   assert.ok(NS.STORY.ENEMY_LINES.poseidon.challenge);
   assert.ok(NS.STORY.ENEMY_LINES.poseidon.defeated);
 });
+test('los mensajes de victoria muestran el nombre del enemigo en español, no su id interno', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const kinds = new Set([...Object.keys(NS.STORY.ENEMY_LINES), ...Object.keys(NS.Enemies.TYPES)]);
+  for (const kind of kinds) assert.ok(NS.STORY.ENEMY_NAMES[kind], 'falta nombre en español: ' + kind);
+  assert.deepEqual(
+    ['rat', 'dog', 'bat', 'pigeon', 'kid', 'piranha', 'shark', 'octopus', 'drone', 'satellite'].map((k) => NS.STORY.ENEMY_NAMES[k]),
+    ['RATA', 'PERRO', 'MURCIÉLAGO', 'PALOMA', 'NIÑO', 'PIRAÑA', 'TIBURÓN', 'PULPO', 'DRON', 'SATÉLITE']);
+  const main = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'main.js'), 'utf8');
+  assert.ok(!/e\.foe\.kind\.toUpperCase\(\)/.test(main), 'main.js no debe mostrar el id interno');
+  assert.match(main, /ST\.ENEMY_NAMES\?\.\[e\.foe\.kind\]/);
+});

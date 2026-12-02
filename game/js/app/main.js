@@ -346,7 +346,7 @@
             if (e.foe && !spokenDefeats.has(e.foe.kind)) {
               spokenDefeats.add(e.foe.kind);
               const line = ST.ENEMY_LINES?.[e.foe.kind]?.defeated;
-              if (line) ui.toast(e.foe.kind.toUpperCase() + ': ' + line, 1, 1.9);
+              if (line) ui.toast((ST.ENEMY_NAMES?.[e.foe.kind] || 'ENEMIGO') + ': ' + line, 1, 1.9);
             }
           }
           break;

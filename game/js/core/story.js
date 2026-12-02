@@ -167,5 +167,11 @@
     satellite: { challenge: 'OBJETIVO DETECTADO. ¡PREPARAR CAÑONES!', defeated: 'SISTEMA INACTIVO. MISIÓN FALLIDA.' }
   };
 
-  NS.STORY = { INTRO, CHAPTERS, ITEMS, SIGNS, MESSAGES, DIALOGUES, ENEMY_LINES, ending };
+  /* Nombres visibles de cada tipo de enemigo (los ids internos están en inglés). */
+  const ENEMY_NAMES = {
+    rat: 'RATA', dog: 'PERRO', bravo: 'PERRO BRAVO', chile: 'CHILE', bat: 'MURCIÉLAGO', pigeon: 'PALOMA', kid: 'NIÑO',
+    piranha: 'PIRAÑA', shark: 'TIBURÓN', octopus: 'PULPO', poseidon: 'POSEIDÓN', drone: 'DRON', satellite: 'SATÉLITE'
+  };
+
+  NS.STORY = { INTRO, CHAPTERS, ITEMS, SIGNS, MESSAGES, DIALOGUES, ENEMY_LINES, ENEMY_NAMES, ending };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
