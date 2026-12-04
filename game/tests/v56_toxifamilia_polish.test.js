@@ -99,7 +99,7 @@ test('V56: imagen fallida y carga estancada no bloquean el arranque', async () =
   vm.runInContext(read('js/app/render.js'), sandbox);
   const result = await sandbox.CAMION.Render.preload(['imagen_rota.png']);
   assert.equal(result.length, 1);
-  assert.equal(result[0], null, 'asset roto devuelve control a boot');
+  assert.equal(result[0], false, 'asset roto devuelve control a boot');
 
   class StalledImage {
     constructor() { this.complete = false; this.naturalWidth = 0; }
@@ -114,5 +114,5 @@ test('V56: imagen fallida y carga estancada no bloquean el arranque', async () =
   vm.runInContext(read('js/app/render.js'), stalled);
   const delayed = await stalled.CAMION.Render.preload(['imagen_sin_respuesta.png']);
   assert.equal(delayed.length, 1);
-  assert.equal(delayed[0], null, 'watchdog permite continuar');
+  assert.equal(delayed[0], false, 'watchdog permite continuar');
 });

@@ -40,7 +40,7 @@ test('integridad de todos los mapas: una parada, una salida amplia, todo dentro 
 });
 
 test('tablones: se pisan desde arriba, se cruzan saltando desde abajo y BAJAR los atraviesa', () => {
-  const W0 = NS.World.buildWorld({ levels: [SEQ.find((d) => d.map === LV.PATIO_MAP)] });
+  const W0 = NS.World.buildWorld({ levels: [SEQ.find((d) => d.map.id === LV.PATIO_MAP.id)] });
   const built = W0.platforms.find((p) => p.plank);
   assert.ok(built && built.kind === 'thin' && built.drop && built.draw, 'el tablón del mapa es una plataforma delgada atravesable y visible');
   const W = miniWorld({ platforms: [{ x1: -60, x2: 60, y: 0, kind: 'thin', drop: true, h: 9, plank: true }, { x1: -300, x2: 300, y: 120 }] });
@@ -72,7 +72,9 @@ const swList = (name) => {
 };
 
 test('el service worker precarga todos los fondos, texturas y frames que usa el juego (y existen)', () => {
-  const SCENES = swList('SCENES'), ART = swList('ART');
+  // sw.js añade los fondos overhaul con SCENES.push(...OVERHAUL_SCENES).
+  const SCENES = [...swList('SCENES'), ...swList('OVERHAUL_SCENES')], ART = swList('ART');
+  assert.match(sw, /SCENES\.push\(\.\.\.OVERHAUL_SCENES\)/);
   for (const d of SEQ) if (d.file) assert.ok(SCENES.includes(d.file), 'fondo sin precargar: ' + d.file);
   for (const k of Object.keys(NS.ART.SKINS)) assert.ok(ART.includes('assets/platforms/' + k + '.png'), 'textura sin precargar: ' + k);
   for (const f of Object.keys(NS.ART.SOFIA)) assert.ok(ART.includes('assets/player/sofia/' + f + '.png'), 'frame de Sofía sin precargar: ' + f);
