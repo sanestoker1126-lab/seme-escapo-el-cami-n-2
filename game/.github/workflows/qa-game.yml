@@ -1,0 +1,34 @@
+name: QA videojuego
+on:
+  push:
+    # V59.1.0: también en main y en las ramas release (antes, lo que se subía directo ahí no pasaba por las pruebas).
+    branches: ["main", "release/**", "feature/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Revisar sintaxis de JavaScript
+        run: |
+          for file in js/core/*.js js/app/*.js; do
+            node --check "$file"
+          done
+      # V59.1.0: corre todas las pruebas, incluidas las del mar y el espacio (underwater_v59, poseidon_v23…).
+      # Se quitó el paso aparte que pedía tests/v53, v54 y v57_thematic_villains: esos archivos ya no existen en esta
+      # línea del juego y el paso fallaba con «Could not find».
+      - name: Pruebas del motor y niveles
+        run: node --test tests/*.test.js

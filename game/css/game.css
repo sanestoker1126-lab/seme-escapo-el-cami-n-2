@@ -157,27 +157,6 @@ body.playing #touch{opacity:1;visibility:visible}
 @media(min-width:561px){.cineActors{left:4%;bottom:9%;gap:10px}.cineSofia{height:clamp(100px,22vh,188px);max-width:22vw}.cineCaption{left:42%;right:4%;bottom:9%;width:auto}}
 @media(max-width:560px){.cineActors{left:auto;right:4%;bottom:41%;gap:5px}.cineSofia{height:clamp(90px,18vh,150px);max-width:92px}.cineCat{width:38px;height:38px}.cineCaption{left:5%;right:5%;bottom:8%;width:auto;padding:11px}}
 
-/* Fase 4 · el menú usa el ancho disponible en paisaje y conserva el panel vertical móvil. */
-#menu.menuPanel{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#54738466 transparent}
-.menuHero,.menuProgress,.menuOptions{min-width:0}
-@media (min-width:760px) and (orientation:landscape){
- #menu.menuPanel{width:min(94vw,970px);display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);column-gap:clamp(20px,3vw,34px);row-gap:8px;align-content:start;padding:clamp(20px,2.6vw,30px)}
- .menuHero{grid-column:1;grid-row:1 / span 2}
- .menuProgress{grid-column:2;grid-row:1}
- .menuOptions{grid-column:2;grid-row:2}
- #menu .menuHero h1{font-size:clamp(38px,5vw,58px)}
- #menu .menuHero .missionIntro{max-width:54ch}
- #menu .menuOptions .row{gap:6px;margin:7px 0 3px}
-}
-@media (min-width:760px) and (orientation:landscape) and (max-height:720px){
- #menu.menuPanel{max-height:94dvh;padding:12px 20px;column-gap:20px;row-gap:2px}
- #menu .menuHero h1{font-size:clamp(26px,4.6vw,42px);margin:5px 0}
- #menu .missionIntro{font-size:12px;line-height:1.32;padding:7px 9px}
- #menu .label{margin-top:8px}
- #menu .small{font-size:10px;margin:3px 0 0}
- #menu .primary{padding:10px;margin-top:6px}
-}
-
 /* Cinemáticas de jefes: se congela el encuentro real detrás de una viñeta de tráiler arcade. */
 #bossCinematic.panel{position:fixed;inset:0;left:0;top:0;transform:none;width:100vw;height:100dvh;max-height:none;margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:0;border:0;z-index:9999;background:#02070ff5;box-shadow:none;animation:bossFullPanelIn .35s ease both}
 body.bossCineOn #game{transform:scale(1.035);filter:brightness(.22) saturate(.65) blur(2px);transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .55s ease}
@@ -258,3 +237,12 @@ body.lefty .ctl.kick{grid-column:2;grid-row:1}
 .lookOption{min-height:44px;padding:9px 5px;border-radius:11px;border:1px solid #8cbec851;color:#d4e8eb;background:#10283a;font-size:11px;font-weight:900}
 .lookOption.selected{border-color:#d9ff65;color:#d9ff65;background:#243c37;box-shadow:inset 0 0 0 1px #d9ff6545}
 .lookOption:focus-visible{outline:2px solid #4ce7ee;outline-offset:2px}
+
+/* V58 · Botón GATAS: a un lado del grupo de acciones, con su recarga como anillo. */
+.actionCluster{position:relative}
+.ctl.cats{position:absolute;left:-64px;top:4px;width:54px;height:54px;font-size:20px;border-color:#ffd38a99;color:#ffe9b8;
+ background:conic-gradient(#10232de8 calc(var(--cd,0) * 360deg),#ffd38a33 0) padding-box,radial-gradient(circle at 30% 25%,#ffd38a55,#10232de8 72%)}
+.ctl.cats.ready{box-shadow:0 0 0 2px #ffd38a88,0 7px 18px #0006}
+body.lefty .ctl.cats{left:auto;right:-64px}
+@media(max-width:390px){.ctl.cats{left:-56px;width:48px;height:48px}body.lefty .ctl.cats{right:-56px}}
+@media(orientation:landscape) and (max-height:520px){.ctl.cats{left:-54px;top:2px;width:46px;height:46px}body.lefty .ctl.cats{right:-54px}}

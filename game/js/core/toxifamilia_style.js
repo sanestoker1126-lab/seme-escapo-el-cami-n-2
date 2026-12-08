@@ -1,6 +1,6 @@
 /* V56 · Dirección de arte provisional: La Toxifamilia.
    Únicamente estética; los personajes y la historia del PDF siguen sin definirse.
-   Perfil explícito para cada uno de los 18 niveles y para los siete enemigos existentes.
+   Perfil explícito para cada uno de los 23 tramos (V58.8.30: también isla, bosque, fosa y cascadas) y sus enemigos.
    No agrega colisiones, peligros invisibles ni altera mapas. */
 (function (root) {
   'use strict';
@@ -21,9 +21,17 @@
     parque_metropolitano:{ tag:'NATURALEZA EXTRAÑA', accent:'#aeef71', edge:'#ffb889', haze:'#263628', motif:'spores', intensity:0.69 },
     tlaquepaque:         { tag:'CALLEJÓN NEÓN', accent:'#ff8ad6', edge:'#fcda86', haze:'#352137', motif:'poster', intensity:0.59 },
     anden_tren_ligero:   { tag:'ANDÉN PROHIBIDO', accent:'#88f7f0', edge:'#b1a1ff', haze:'#1d203c', motif:'caution', intensity:0.76 },
+    barranca_verde:      { tag:'CAÑÓN DE LA BARRANCA', accent:'#8ff29b', edge:'#ffd87a', haze:'#183325', motif:'spores', intensity:0.56 },
     plaza_jacarandas:    { tag:'JACARANDAS OSCURAS', accent:'#d59eff', edge:'#ff80c0', haze:'#271a42', motif:'spores', intensity:0.87 },
     submarino:           { tag:'ABISMO BIOLUMINISCENTE', accent:'#77f3da', edge:'#b0b3ff', haze:'#052e3a', motif:'bubbles', intensity:0.68 },
-    espacial:            { tag:'ÓRBITA ANÓMALA', accent:'#b49cff', edge:'#85f6ed', haze:'#151532', motif:'stardust', intensity:0.68 }
+    espacial:            { tag:'ÓRBITA ANÓMALA', accent:'#b49cff', edge:'#85f6ed', haze:'#151532', motif:'stardust', intensity:0.68 },
+    // V58.8.30 · Los tramos nuevos tenían el rótulo de respaldo («RUTA ALTERADA»).
+    submarino_isla:      { tag:'LA ISLA', accent:'#8ff0c8', edge:'#ffd36a', haze:'#0b3a3a', motif:'bubbles', intensity:0.5 },
+    submarino_bosque:    { tag:'LA CIUDAD HUNDIDA', accent:'#7ff5a8', edge:'#9fd8ff', haze:'#06342c', motif:'bubbles', intensity:0.62 },
+    submarino_fosa:      { tag:'EL ABISMO DE POSEIDÓN', accent:'#77f3da', edge:'#ffd36a', haze:'#041f33', motif:'bubbles', intensity:0.72 },
+    parafalls_1:         { tag:'CASCADAS DEL CIELO', accent:'#8fe8ff', edge:'#ffd36a', haze:'#10384b', motif:'spores', intensity:0.45 },
+    parafalls_2:         { tag:'CASCADAS DEL CIELO', accent:'#8fe8ff', edge:'#ff9ad6', haze:'#10384b', motif:'spores', intensity:0.48 },
+    parafalls_3:         { tag:'LA PLATAFORMA FINAL', accent:'#ffe08a', edge:'#8fe8ff', haze:'#10384b', motif:'spores', intensity:0.5 }
   };
   const ENEMIES = {
     rat: { color:'#adff63', warning:'RATA · SALTA / DASH', emblem:'◆' },
@@ -35,7 +43,16 @@
     kid: { color:'#f5d071', warning:'RIVAL · ESQUIVA / CONTRAATACA', emblem:'!' },
     piranha: { color:'#7dffe0', warning:'PIRAÑA · EMBISTE SOLO EN EL AGUA', emblem:'!' },
     shark: { color:'#6ff2ff', warning:'TIBURÓN · ESPERA SU MAREO', emblem:'!' },
-    drone: { color:'#b497ff', warning:'DRON · EVITA EL DISPARO MARCADO', emblem:'✦' }
+    drone: { color:'#b497ff', warning:'DRON · EVITA EL DISPARO MARCADO', emblem:'✦' },
+    crab: { color:'#ff8a6a', warning:'CANGREJO · PÍSALO O USA DASH', emblem:'◆' },
+    robot: { color:'#7fe9ff', warning:'ROBOT · ESPERA SU MAREO', emblem:'!' },
+    // V58.7 · zonas secretas y jefes nuevos
+    pulpito: { color:'#ff7ab8', warning:'PULPITO · ESQUIVA EL TENTAZO', emblem:'!' },
+    buzito: { color:'#7fd6ff', warning:'NIÑO BUZO · PIEDRAS BAJO EL AGUA', emblem:'✦' },
+    marciano: { color:'#b6ff5a', warning:'MARCIANO · MUÉVETE CUANDO BRILLE', emblem:'✦' },
+    astronino: { color:'#f5d071', warning:'NIÑO ASTRONAUTA · ESQUIVA / CONTRAATACA', emblem:'!' },
+    maestro: { color:'#ffd34a', warning:'MAESTRO · SALTA LA REGLA Y LAS ONDAS', emblem:'!' },
+    pulpo_abismo: { color:'#ff7ad9', warning:'PULPO REY · ESPERA SU MAREO', emblem:'!' }
   };
   const FALLBACK = Object.freeze({ tag:'RUTA ALTERADA', accent:'#b7f560', edge:'#ff77bd', haze:'#1a2731', motif:'poster', intensity:0.5 });
   const PROFILES = Object.freeze(Object.fromEntries(Object.entries(P).map(([id, p])=>[id,Object.freeze(p)])));
