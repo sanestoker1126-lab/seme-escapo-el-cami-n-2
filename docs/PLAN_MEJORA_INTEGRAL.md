@@ -138,6 +138,9 @@ Prioridad: **P1** rompe la historia o se ve mal en el uso normal · **P2** incon
 | 17 | P3 | «HORA DEL RECREO» como nombre del modo fever en una posada nocturna | `render.js:3321` | ⏳ Fase 2 (nombre) |
 | 18 | P3 | Controles táctiles visibles en PC; «1 CRISTALES» (plural) en el HUD | capturas de la auditoría (falta ubicar la línea del plural) | ⏳ Transversal |
 | 19 | P3 | El logo de dos renglones se enciman; `build` viejo en `config.js` | `css/v60_pro.css`, `config.js` | ✅ V61 |
+| 20 | P2 | La escuela «de noche» es un filtro sobre arte de día: el cielo azul con nubes iluminadas se lee como hora azul, no como noche cerrada | captura del ZIP V61 (azotea, tramo 1) | ⏳ Fase 2 (arte nocturno) |
+| 21 | P3 | La tarjeta de respaldo «CAPÍTULO 03» (solo sale si falla el reproductor de cinemáticas) usa `terminal_guadalajara_amanecer.png`: fondo de amanecer y fuera de la precarga (sin red no carga) | `ui.js:41`, `main.js:390-391` | ⏳ Fase 2 |
+| 22 | P3 | El ZIP lleva ~56 MB de PNG originales que el juego no pide (usa su `.webp`): 11 en `assets/scenes/generated/` y 3 en `assets/cinematica/parafalls/`; también `reports/` y `work/` | revisión del ZIP V61: ninguna ruta los nombra ni los arma | ⏳ Transversal (empaquetado) |
 
 ## 5. Fases
 
@@ -146,7 +149,8 @@ Título, menú (orden de historia + EXTRAS, JUGAR en teléfono), prólogo, horar
 
 ### Fase 2 · La Escuela (3 tramos)
 - Un solo nombre por tramo y el nombre de la escuela (cuando se responda la pregunta 4).
-- Arte nocturno completo: bandera y letreros iluminados; nada brillante de día.
+- Arte nocturno completo: cielo de noche de verdad, no solo el filtro (problema 20), bandera y letreros iluminados; nada brillante de día.
+- La tarjeta de respaldo «CAPÍTULO 03» con fondo de noche y dentro de la precarga (problema 21).
 - Que «¡CUIDADO!» no tape el letrero AZOTEA.
 - Revisar los jefes (Perro Furioso, Chile de la Secundaria, El Maestro Enojón) y la lluvia de «Pasillos… bajo la lluvia».
 - El modo «Hora del Recreo» de noche: ¿otro nombre? Por ejemplo, algo de la posada; se decide con el usuario.
@@ -183,6 +187,8 @@ Obby sin jefes: ¿falta un cierre? Revisar los textos Blox, el paracaídas y los
 - Catálogo de jefes consolidado.
 - Controles táctiles solo en pantallas táctiles.
 - Plurales en el HUD.
+- ZIP más ligero (problema 22): sacar del paquete los PNG que tienen `.webp` y nadie pide, más `reports/` y `work/`,
+  comprobando antes en navegador que ninguna pantalla los use.
 
 ## 6. Preguntas abiertas para el usuario
 
