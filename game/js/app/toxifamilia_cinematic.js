@@ -372,6 +372,7 @@
     }
     // Recuerdo: tono de memoria en fondo y reparto, y la insignia RECUERDO en el cuadro de diálogo (nunca tapa a nadie).
     $('.toxi-stage').classList.toggle('toxi-memoria', has('recuerdo'));
+    $('.toxi-stage').classList.toggle('toxi-noche', has('noche'));   // V61: fondo de día graduado de noche (debajo del reparto)
     $('.toxi-caption').classList.toggle('toxi-recuerdo', has('recuerdo'));
   }
 

@@ -977,7 +977,7 @@
               if (e.type === 'material') {
                 burst(e.pickup.x, e.pickup.y, 0x8dffcf, 10);
                 emit('builderMaterial', { x: e.pickup.x, y: e.pickup.y, parts: e.parts });
-                message('builderMaterial', 'TABLÓN ROBLOX · ' + e.parts + '/' + G.run.parafallsBuild.max, 1.1, 1);
+                message('builderMaterial', 'TABLÓN BLOX · ' + e.parts + '/' + G.run.parafallsBuild.max, 1.1, 1);
               } else if (e.type === 'full') message('builderFull', 'TALLER LLENO · CONSTRUYE PARA GUARDAR MÁS TABLONES', 2, 1);
             }
           }
@@ -1236,7 +1236,7 @@
         case 'jump': emit('sfx', { name: 'jump' }); if (G.companions) { G.companions.action = 'excited'; G.companions.actionT = 0.55; } burst(P.x, P.y + P.h / 2, 0x9aff70, 5); break;
         case 'kick': emit('sfx', { name: 'kick' }); burst(P.x + P.face * 34, P.y - 8, 0xffd35a, 6); break;
         case 'robloxPunch': emit('sfx', { name: 'bloxPunch' }); burst(P.x + P.face * 44, P.y - 10, 0x7ef5ff, 12); burst(P.x + P.face * 48, P.y - 10, 0xffe36e, 8); break;
-        case 'parachuteOpen': emit('sfx', { name: 'parachute' }); burst(P.x, P.y - P.h / 2 - 14, 0x99f5ff, 8); message('parachuteTip', '☂ PARACAÍDAS ROBLOX · PLANEA ENTRE AROS Y BALIZAS', 45, 1); break;
+        case 'parachuteOpen': emit('sfx', { name: 'parachute' }); burst(P.x, P.y - P.h / 2 - 14, 0x99f5ff, 8); message('parachuteTip', '☂ PARACAÍDAS BLOX · PLANEA ENTRE AROS Y BALIZAS', 45, 1); break;
         case 'jetpackOpen': emit('sfx', { name: 'jetpackPulse' }); burst(P.x - P.face * 8, P.y + 18, 0x56e6ff, 8); message('jetpackTip', '🚀 PROPULSOR LUNAR · MANTÉN SALTAR PARA PLANEAR EN EL ESPACIO', 45, 1); break;
         case 'dash': emit('sfx', { name: 'dash' }); burst(P.x, P.y - 10, 0x4ce7ee, 10); break;
         case 'drop': emit('sfx', { name: 'drop' }); break;

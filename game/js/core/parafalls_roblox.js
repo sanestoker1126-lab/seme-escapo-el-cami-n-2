@@ -399,7 +399,7 @@
     state.buildsCount++;
     addStreakAndEnergy(state, 32, events);
     const pts = 350 * multOf(state);
-    setCallout(state, '⚒ CONSTRUCCIÓN ROBLOX +' + pts, '#85ffd2');
+    setCallout(state, '⚒ CONSTRUCCIÓN BLOX +' + pts, '#85ffd2');
     events.push({ type: 'buildBonus', pts, gems: 3 });
     return events;
   }

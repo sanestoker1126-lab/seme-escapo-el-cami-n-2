@@ -707,7 +707,27 @@
         edgeShade(G, l, l + A.width * k, sc === first ? V.y1 : Math.max(V.y1, sc.startY), sc === last ? V.y2 : Math.min(V.y2, sc.endY), V);
       }
     }
+    if (schoolAtNight(W)) gradeNight(V);
     return list.length === W.scenes.length;
+  }
+  /* V61 · Horario canónico (posada larga): la escuela se juega de noche, pero sus láminas están pintadas de día. Se
+     gradúan aquí («noche americana»: multiplicar por azul y un velo marino), después de las láminas y antes de
+     plataformas, objetos y personajes, que conservan su color y se despegan del fondo. Una sola graduación para los
+     tres tramos: así las uniones entre láminas no muestran un corte de color. */
+  const NIGHT_GRADE = { mul: '#7482ba', wash: '#0b1532', a: 0.18, sky: 0.34 };
+  const schoolAtNight = (W) => !!(W && W.schoolMission && W.scenes.some((s) => s.def && s.def.night));
+  function gradeNight(V) {
+    const w = V.x2 - V.x1, h = V.y2 - V.y1;
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = NIGHT_GRADE.mul; ctx.fillRect(V.x1, V.y1, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = NIGHT_GRADE.a; ctx.fillStyle = NIGHT_GRADE.wash; ctx.fillRect(V.x1, V.y1, w, h);
+    // Cielo más oscuro arriba del cuadro que abajo: se lee como noche y el piso donde se juega sigue legible.
+    const g = ctx.createLinearGradient(0, V.y1, 0, V.y1 + h * 0.6);
+    g.addColorStop(0, `rgba(4,8,26,${NIGHT_GRADE.sky})`); g.addColorStop(1, 'rgba(4,8,26,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(V.x1, V.y1, w, h * 0.6);
+    ctx.restore();
   }
   function backdropUrls() {
     const out = new Set();
@@ -1959,18 +1979,20 @@
   function drawSchoolDepth(G, V, T) {
     const W = G.world, sc = W.scenes[G.tramo];
     if (!sc) return;
-    const rain = sc.index === 2, cx = G.cam.x + G.view.w / 2, hgt = V.y2 - V.y1;
+    const rain = sc.index === 2, night = schoolAtNight(W), cx = G.cam.x + G.view.w / 2, hgt = V.y2 - V.y1;
     if (qScale >= 0.8) {   // modo ligero (equipo lento): sin capa de luz; quedan la cámara, las cornisas y el primer plano
       const lx = lightLayer();
       // Bruma de distancia: más aire arriba del cuadro (perspectiva aérea) y un velo parejo con la lluvia. Va antes
       // de los personajes: Sofía, las gatas y los enemigos conservan su color y se despegan del fondo.
       const hz = lx.createLinearGradient(0, V.y1, 0, V.y1 + hgt * 0.62);
-      hz.addColorStop(0, rain ? 'rgba(140,156,178,0.2)' : 'rgba(214,230,248,0.16)'); hz.addColorStop(1, rain ? 'rgba(140,156,178,0)' : 'rgba(214,230,248,0)');
+      // V61: de noche, bruma azul fría y tenue (de día era un velo claro).
+      const haze = rain ? '140,156,178' : night ? '96,124,190' : '214,230,248', ha = rain ? 0.2 : night ? 0.12 : 0.16;
+      hz.addColorStop(0, `rgba(${haze},${ha})`); hz.addColorStop(1, `rgba(${haze},0)`);
       lx.fillStyle = hz; lx.fillRect(V.x1, V.y1, V.x2 - V.x1, hgt * 0.62);
       if (rain) {
         lx.fillStyle = 'rgba(126,143,165,0.06)'; lx.fillRect(V.x1, V.y1, V.x2 - V.x1, hgt);
         mistBands(lx, V, T, 0.92, 0.2, 760, 1);   // lluvia: bancos de neblina detrás de la acción
-      } else {
+      } else if (!night) {   // V61: de noche no hay rayos de sol
         // Rayos de sol desde arriba a la izquierda, un poco más cerca que la fachada (paralaje 1,12): bajan hasta el
         // 80 % del cuadro y se desvanecen; brillan y se apagan según la altura, así cada piso tiene su luz.
         const par = 1.12, span = 540, slope = 0.34, base = cx * (1 - par), len = hgt * 0.8, yb = V.y1 + len;
@@ -1990,7 +2012,7 @@
     }
     // (Las losas no se repintan: el arte ya trae su grosor y una franja trazada encima rayaba los arbustos pintados
     // delante de algunas orillas. El volumen lo dan las sombras en la pared y el paralaje.)
-    if (rain || qScale < 0.8) return;
+    if (rain || night || qScale < 0.8) return;   // V61: las motas doradas son luz de día
     // Polvo en el aire (celdas de 240 u fijas al mundo, dos motas cada una, con deriva lenta).
     const S = 240, gx0 = Math.floor(V.x1 / S), gx1 = Math.floor(V.x2 / S), gy0 = Math.floor(V.y1 / S), gy1 = Math.floor(V.y2 / S);
     ctx.fillStyle = '#fff4d6';

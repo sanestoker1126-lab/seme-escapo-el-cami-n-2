@@ -6,7 +6,7 @@
 
   const INTRO = [
     {
-      tag: 'VIERNES · 6:52 P. M.',
+      tag: 'VIERNES · 21:22',   // V61 · horario canónico (posada larga): campana 21:22, portón 21:30, última Ruta 6 21:40
       title: 'LA POSADA SE ALARGÓ',
       text: 'La posada de la escuela terminó tarde. Sofía subió a la azotea por su mochila y, desde arriba, vio la parada vacía. Luna y Morita la esperaban junto a la puerta.'
     },
@@ -78,8 +78,8 @@
       { at: 'side', text: 'LAS TRAMPILLAS (↓) LLEVAN A ZONAS ESCONDIDAS. PULSA BAJAR ENCIMA.' }
     ],
     story: [
-      'AVISO: EL PORTÓN SE CIERRA A LAS 7:00.',
-      'RUTA 6 → ARCADAS DE CANTERA. ÚLTIMA SALIDA 7:15.',
+      'AVISO: HOY EL PORTÓN SE CIERRA A LAS 21:30.',
+      'RUTA 6 → ARCADAS DE CANTERA. ÚLTIMA SALIDA 21:40.',
       'SE BUSCA PERRO BLANCO. NO MUERDE (CASI).',
       'PELIGRO: CABLES CON CORRIENTE. ESPERA A QUE SE APAGUEN.',
       'TEJAS FLOJAS: NO TE QUEDES PARADA ENCIMA. SALTA ANTES DE QUE SE CAIGAN.',

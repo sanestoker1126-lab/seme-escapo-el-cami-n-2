@@ -7,10 +7,11 @@
 <title>¡Se me fue el camión! | Plataformas 2.5D</title>
 <link rel="stylesheet" href="css/game.css?v=58.8.1">
 <link rel="stylesheet" href="css/toxifamilia_style.css?v=58.8.17">
-<link rel="stylesheet" href="css/toxifamilia.css?v=58.8.40">
+<link rel="stylesheet" href="css/toxifamilia.css?v=61.0.0">
 <link rel="stylesheet" href="css/release_visual.css?v=60.7.0">
 <link rel="stylesheet" href="css/v60_pro.css?v=60.16.0">
 <link rel="stylesheet" href="css/v60_2_cine.css?v=60.3.0">
+<link rel="stylesheet" href="css/v61_inicio.css?v=61.0.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -58,7 +59,7 @@
 <div id="menu" class="panel menu" data-selection="escuela">
  <header class="menuHead">
   <div class="menuBrand">
-   <div class="eyebrow">LA AVENTURA DE SOFÍA · 5 MUNDOS + 4 ESPECIALES</div>
+   <div class="eyebrow">LA AVENTURA DE SOFÍA · 6 MISIONES + 3 EXTRAS</div>
    <h1>¡SE ME FUE <span>EL CAMIÓN!</span></h1>
   </div>
   <div class="menuStats">
@@ -77,7 +78,7 @@
  </header>
  <div class="menuBody">
   <section class="menuCol menuWorldsCol" aria-labelledby="missionsLabel">
-   <div class="label" id="missionsLabel">ELIGE TU MUNDO <span class="worldAvailability">24 PARADAS</span></div>
+   <div class="label" id="missionsLabel">ELIGE TU MUNDO <span class="worldAvailability">HISTORIA · 29 PARADAS</span></div>
    <div id="missions" class="missionGrid"></div>
   </section>
   <section class="menuCol menuPlayCol" aria-labelledby="tramosLabel">
@@ -190,7 +191,7 @@
  <p class="guideControls"><b>Nuevo en V58:</b> cada nivel mide el doble. <b>Tirolesas:</b> salta bajo el cable o sal por la orilla y te cuelgas sola; SALTAR te suelta con impulso y BAJAR te deja caer. <b>Vehículos</b> (camiones, carritos, trenes, balsas, mantas, naves) cruzan los huecos y los <b>peces trampolín</b> te lanzan. A mitad de cada nivel hay una <b>parada intermedia</b>. En el mar se bucea a cualquier profundidad y se baja por los desagües; en órbita la gravedad es menor.</p>
  <p class="guideControls"><b>Peligros del mar y de la Luna:</b> en el mar hay <b>corrientes fuertes</b>: cuando ves flechas en el agua, te arrastran de lado más rápido de lo que nadas; sal nadando hacia arriba o abajo, o con DASH. En la Luna caen <b>asteroides</b>: una mira roja con «!» marca dónde caerá la roca; quítate de ahí antes de un segundo.</p>
  <p class="guideControls"><b>GATAS (C / E · botón 🐾):</b> si hay un enemigo cerca, Luna se lanza contra él; si no, Morita te trae los cristales cercanos. Se recargan en unos segundos.</p>
- <p class="guideControls"><b>PARAFALLS · TALLER ROBLOX:</b> recoge tablones dentro de las grutas. Junto a cada plano, usa BAJAR (S/↓ o botón táctil) para construir un puente, elevador móvil o pasadizo. El taller guarda hasta 4 tablones; no consume cristales y tus construcciones se conservan al reintentar.</p>
+ <p class="guideControls"><b>PARAFALLS · TALLER BLOX:</b> recoge tablones dentro de las grutas. Junto a cada plano, usa BAJAR (S/↓ o botón táctil) para construir un puente, elevador móvil o pasadizo. El taller guarda hasta 4 tablones; no consume cristales y tus construcciones se conservan al reintentar.</p>
  <p class="guideControls"><b>PC:</b> A/D o ←/→ mover · Espacio/W saltar · X/U patear · Shift/J dash · S/↓ bajar · C/E gatas · P pausa.<br><b>Móvil:</b> joystick para moverte (empújalo hacia ARRIBA para saltar) y botones SALTAR, PATEAR, DASH, BAJAR y GATAS; puedes tocar varios a la vez.<br><b>Mando:</b> palanca o cruceta mover · A saltar · X patear · B o gatillo derecho dash · cruceta abajo bajar · Y gatas · START pausa. En los menús, la cruceta elige, A acepta y B regresa.</p>
  <div class="panelActions pair"><button class="primary" id="guidePlay">JUGAR HISTORIA</button><button class="primary secondary" id="guideBack">VOLVER AL MENÚ</button></div>
 </div>
@@ -272,12 +273,12 @@
 
 <!-- Núcleo sin DOM (probado con node --test) -->
 <script src="js/core/util.js?v=58.8.1"></script>
-<script src="js/core/config.js?v=60.16.0"></script>
+<script src="js/core/config.js?v=61.0.0"></script>
 <script src="js/core/parafalls_data.js?v=58.8.13"></script>
-<script src="js/core/levels.js?v=60.16.0"></script>
-<script src="js/core/story.js?v=60.5.0"></script>
+<script src="js/core/levels.js?v=61.0.0"></script>
+<script src="js/core/story.js?v=61.0.0"></script>
 <script src="js/core/toxifamilia_style.js?v=60.7.0"></script>
-<script src="js/core/toxifamilia.js?v=59.1.0"></script>
+<script src="js/core/toxifamilia.js?v=61.0.0"></script>
 <script src="js/core/physics.js?v=60.10.0"></script>
 <script src="js/core/enemies.js?v=60.16.0"></script>
 <script src="js/core/obstacles.js?v=58.8.1"></script>
@@ -285,14 +286,14 @@
 <script src="js/core/upgrades.js?v=58.8.27"></script>
 <script src="js/core/progress.js?v=60.0.0"></script>
 <script src="js/core/world.js?v=58.8.42"></script>
-<script src="js/core/parafalls_builds.js?v=60.6.2"></script>
-<script src="js/core/parafalls_roblox.js?v=60.8.0"></script>
+<script src="js/core/parafalls_builds.js?v=61.0.0"></script>
+<script src="js/core/parafalls_roblox.js?v=61.0.0"></script>
 <script src="js/core/espacial_orbital.js?v=60.10.0"></script>
 <script src="js/core/escuela_posada.js?v=60.11.0"></script>
 <script src="js/core/guadalajara_tapatio.js?v=60.12.0"></script>
 <script src="js/core/submarino_abisal.js?v=60.13.0"></script>
 <script src="js/core/huentitan_metro.js?v=60.16.0"></script>
-<script src="js/core/game.js?v=60.16.0"></script>
+<script src="js/core/game.js?v=61.0.0"></script>
 <script src="js/core/chase.js?v=60.0.0"></script>
 <script src="js/core/motocross.js?v=60.9.0"></script>
 <script src="js/core/interp.js?v=60.7.0"></script>
@@ -304,14 +305,14 @@
 <script src="assets/player/sofia_roblox/sofia_atlas_data.js?v=58.8.36"></script>
 <script src="assets/player/sofia_roblox/sofia_parafalls_adapter.js?v=58.8.36"></script>
 <script src="js/app/parafalls_roblox_atlases.js?v=58.8.14"></script>
-<script src="js/app/render.js?v=60.16.0"></script>
+<script src="js/app/render.js?v=61.0.0"></script>
 <script src="js/app/depth_layers.js?v=60.9.0"></script>
 <script src="js/app/chase_render.js?v=60.4.0"></script>
 <script src="js/app/motocross_render.js?v=60.9.0"></script>
 <script src="js/app/input.js?v=60.9.0"></script>
 <script src="js/app/audio.js?v=60.16.0"></script>
-<script src="js/app/ui.js?v=60.16.0"></script>
+<script src="js/app/ui.js?v=61.0.0"></script>
 <script src="js/app/main.js?v=60.16.0"></script>
-<script src="js/app/toxifamilia_cinematic.js?v=60.2.0"></script>
+<script src="js/app/toxifamilia_cinematic.js?v=61.0.0"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ const scene = (set, id) => M.validate(M[set]).find((s) => s.id === id);
 const sofia = (s) => s.cast.find((a) => /SOF[IÍ]A/.test(a.name));
 
 test('ropa de calle: en Guadalajara, el mercado y el epílogo sigue la opción del menú, igual que al jugar', () => {
-  for (const [set, id] of [['SCENES', 'e2_mercado'], ['SCENES', 'e2_voz'], ['SCENES', 'e2_usb'], ['GDL_TRANSITION', 'gdl_llegada'], ['EPILOGUE', 'pc_reja']]) {
+  for (const [set, id] of [['GDL_TRANSITION', 'e2_mercado'], ['GDL_TRANSITION', 'e2_voz'], ['GDL_TRANSITION', 'e2_usb'], ['GDL_TRANSITION', 'gdl_llegada'], ['EPILOGUE', 'pc_reja']]) {
     const a = sofia(scene(set, id));
     assert.ok(a.looks && a.looks.original && a.looks.rosa, id + ': sigue la ropa elegida');
     assert.match(a.looks.original[0], /^assets\/player\/sofia\//, id);

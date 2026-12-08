@@ -26,12 +26,27 @@ En la app, ATRÁS hace lo mismo que ESC (pausa / regresar); tres veces seguidas 
 **Paquete para jugar**: `bash tools/empaquetar.sh` arma `Se_Me_Fue_El_Camion_V<versión>.zip`. Lleva solo lo que usa
 el juego y un `LEEME.txt` con instrucciones. En GitHub: Actions → «Empaquetar juego completo» → Run workflow.
 
-> **Versión de esta rama: V60.9.0** (`js/core/config.js`); lo nuevo está en `CHANGELOG_V60.md`.
+> **Versión de esta rama: V61.0.0** (`js/core/config.js`); lo nuevo está en `CHANGELOG_V61.md` y el plan por fases en
+> [`../docs/PLAN_MEJORA_INTEGRAL.md`](../docs/PLAN_MEJORA_INTEGRAL.md). V60.x está en `CHANGELOG_V60.md`.
 > **Versión principal: V59** en `main`. V59 continúa la línea V58.8.x
 > (compilación **V58.8.23 · Santuario de Poseidón**, ver `ENTREGA_V58_8_23.md`, hasta V58.8.43). El número salta a
 > 59 para quedar por encima de la antigua V58.9 (`release/v58.9.33-unificado`), que ya está contenida en `main`.
 > Las secciones «V58.9» y anteriores de este archivo son historia; lo nuevo desde V58.8.24 está en
 > `CHANGELOG_V58_8_24.md` y `CHANGELOG_V59.md`.
+
+## Novedades V61.0.0 · El inicio
+
+- **Prólogo en la escuela, de noche:** la campana suena a las 21:22 al terminar la posada, después viene la base de la
+  Toxifamilia y luego el objetivo, en el mismo salón. Al final Sofía sube a la azotea: la última Ruta 6 sale a las 21:40.
+  El mercado, la voz en off y la USB pasan a la llegada a Guadalajara, ya con ropa de calle y con lluvia. Todo el trayecto
+  es la misma noche.
+- **La escuela se juega de noche** (los 3 tramos), sin rayos de sol.
+- **Menú en el orden de la historia:** M1, M2, La Calzada, M3, M4 y M5. Abajo va la fila **EXTRAS · DESAFÍOS** con Pista de
+  Cross, Huentitán y Metro L3.
+- **En teléfono en retrato, JUGAR queda fijo abajo.** Además, el logo ya no se encima en dos renglones.
+- **Arreglado:** Huentitán y Metro L3 mostraban en el menú el texto de La Calzada.
+- **Textos sin la marca Roblox:** ahora dicen «Blox» o «mundo de bloques».
+- Detalle completo en `CHANGELOG_V61.md`. Pruebas: 286/286.
 
 ## Novedades V60.9.0 · Manejo de Cross, Menú, Frames de Moto/Sofía y Nubes Parallax
 

@@ -5,8 +5,8 @@
   const NS = root.CAMION = root.CAMION || {};
   const MAX_PARTS = 4;
   const PLANS = [
-    { id: 'bridge', label: 'PUENTE ROBLOX', cost: 2 },
-    { id: 'lift', label: 'ELEVADOR ROBLOX', cost: 3 },
+    { id: 'bridge', label: 'PUENTE BLOX', cost: 2 },
+    { id: 'lift', label: 'ELEVADOR BLOX', cost: 3 },
     { id: 'passage', label: 'PASADIZO SECRETO', cost: 2 }
   ];
 

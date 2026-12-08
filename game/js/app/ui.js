@@ -25,12 +25,14 @@
     const SPECIALS = NS.LEVELS.SPECIAL_MISSIONS || {};
     const HUENTITAN = SPECIALS.huentitan || null;
     const METRO_L3 = SPECIALS.metro_l3 || null;
+    /* V61 · El menú sigue el orden de la historia: M1, M2, LA CALZADA, M3, M4 y M5. PISTA DE CROSS, BARRANCA DE
+       HUENTITÁN y METRO LÍNEA 3 no son parte de la historia: van al final, en la fila EXTRAS · DESAFÍOS (`extra`). */
     const MENU = MISSIONS.map((M, i) => ({ M, start: i, num: 'M' + (i + 1) }));
     if (CHASE) MENU.splice(2, 0, { M: CHASE, start: 'calzada', num: '★' });
-    if (CROSS) MENU.splice(CHASE ? 3 : 2, 0, { M: CROSS, start: 'motocross', num: '★' });
-    let insAfter = 2 + (CHASE ? 1 : 0) + (CROSS ? 1 : 0);
-    if (HUENTITAN) MENU.splice(insAfter++, 0, { M: HUENTITAN, start: 'huentitan', num: '🌿' });
-    if (METRO_L3) MENU.splice(insAfter++, 0, { M: METRO_L3, start: 'metro_l3', num: '🚇' });
+    if (CROSS) MENU.push({ M: CROSS, start: 'motocross', num: '★', extra: true });
+    if (HUENTITAN) MENU.push({ M: HUENTITAN, start: 'huentitan', num: '🌿', extra: true });
+    if (METRO_L3) MENU.push({ M: METRO_L3, start: 'metro_l3', num: '🚇', extra: true });
+    const STORY_STOPS = TOTAL_LEVELS + (CHASE ? CHASE.levels.length : 0);
     const missionArg = (v) => (v === 'calzada' || v === 'motocross' || v === 'huentitan' || v === 'metro_l3' ? v : Number(v));
     const CINEMATIC = [
       { tag: 'CAPÍTULO 01 · DESPUÉS DE LA POSADA', title: 'EL ÚLTIMO CAMIÓN SE FUE', text: 'Terminó tarde la posada de la escuela. Sofía llegó a la azotea justo para ver cómo la ruta 6 partía sin ella.', bg: 'assets/scenes/school_miguel_hidalgo/01_aulas_superiores.webp' },
@@ -300,7 +302,7 @@
       if (builderHud) {
         builderHud.hidden = !builderState;
         if (builderState) {
-          const plan = buildSite ? buildSite.label.replace(' ROBLOX', '') + ' ' + buildSite.cost + ' · BAJAR' : builderState.built.size + '/3 CONSTRUIDAS';
+          const plan = buildSite ? buildSite.label.replace(' BLOX', '') + ' ' + buildSite.cost + ' · BAJAR' : builderState.built.size + '/3 CONSTRUIDAS';
           set('builderHud', 'TABLONES ' + builderState.parts + '/' + builderState.max + ' · ' + plan);
         }
       }
@@ -411,7 +413,7 @@
           const meta = open ? (done ? '✓ TERMINADA · ' : '') + (M.id === 'huentitan' ? 'CAÑÓN · DESCENSO' : M.id === 'metro_l3' ? 'ESTACIÓN SUBTERRÁNEA · L3' : M.mode === 'cross' ? 'TERRACERÍA · ' + M.levels.length + ' PISTAS' : M.special ? 'PERSECUCIÓN · ' + M.levels.length + ' TRAMOS' : M.levels.length + (M.levels.length === 1 ? ' PARADA' : ' PARADAS')) : 'BLOQUEADA';
           const best = (save.ranks && save.ranks[M.id]) || '';
           const pctW = Math.round((done ? 1 : Math.max(0, Math.min(1, ((missionUnlocked(save, M.id) | 0) - 1) / Math.max(1, M.levels.length)))) * 100);
-          b.className = 'mission' + (mi === selMission ? ' sel' : '') + (open ? '' : ' locked') + (isNewM ? ' new' : '') + (M.special ? ' special' : '') + (done ? ' done' : '');
+          b.className = 'mission' + (mi === selMission ? ' sel' : '') + (open ? '' : ' locked') + (isNewM ? ' new' : '') + (M.special ? ' special' : '') + (E.extra ? ' extra' : '') + (done ? ' done' : '');
           b.disabled = !open;
           b.setAttribute('aria-pressed', String(mi === selMission));
           const key = `${open}|${done}|${best}|${pctW}|${meta}`;
@@ -419,7 +421,7 @@
             entry.key = key;
             b.innerHTML = '<span class="mNum">' + (open ? E.num : '🔒') + '</span><span class="mName">' + esc(short) + '</span><span class="mMeta">' + meta + '</span>' + (best ? '<span class="mRank r' + best + '" title="Mejor calificación">' + best + '</span>' : '') +
               '<i class="mProg" aria-hidden="true"><i style="width:' + pctW + '%"></i></i>';
-            b.setAttribute('aria-label', open ? (M.special ? 'Misión especial' : 'Misión ' + E.num.slice(1)) + ': ' + short + ', ' + meta.toLowerCase() : 'Misión bloqueada');
+            b.setAttribute('aria-label', open ? (E.extra ? 'Desafío extra' : M.special ? 'Misión especial' : 'Misión ' + E.num.slice(1)) + ': ' + short + ', ' + meta.toLowerCase() : 'Misión bloqueada');
           }
         });
       }
@@ -434,7 +436,7 @@
         } else menuEl.classList.add('swap');
       }
       menuEl.dataset.selection = M.id;
-      $('worldKicker').textContent = M.special ? 'MISIÓN ESPECIAL' : 'MUNDO ' + String(E.start + 1).padStart(2, '0') + ' / 05';
+      $('worldKicker').textContent = E.extra ? 'EXTRA · DESAFÍO' : M.special ? 'MISIÓN ESPECIAL' : 'MUNDO ' + String(E.start + 1).padStart(2, '0') + ' / 05';
       $('worldTitle').textContent = worldNames[M.id] || missionName(M);
       $('worldDesc').textContent = worldDescriptions[M.id] || '';
       if ($('worldTrack')) $('worldTrack').textContent = worldTracks[M.id] || '♪ BANDA SONORA ORIGINAL';
@@ -502,7 +504,7 @@
       const nNew = MENU.reduce((n, E) => n + E.M.levels.filter((d) => d.isNew).length, 0);
       if ($('levelsCount')) $('levelsCount').textContent = String(TOTAL_LEVELS);
       const mLabel = $('missionsLabel'), avail = mLabel && mLabel.querySelector ? mLabel.querySelector('.worldAvailability') : null;
-      if (avail) avail.textContent = TOTAL_LEVELS + ' PARADAS' + (CHASE ? ' + LA CALZADA' : '') + (CROSS ? ' + CROSS' : '');
+      if (avail) avail.textContent = 'HISTORIA · ' + STORY_STOPS + ' PARADAS';
       if ($('newLevels')) $('newLevels').textContent = nNew ? nNew + ' niveles nuevos marcados con ★' : '';
       paintOpts(opt);
     }
@@ -530,7 +532,9 @@
         const rk = ms && ms.trackRanks && ms.trackRanks[tr.id];
         extra = sc ? esc('RÉCORD ' + sc + ' PTS' + (rk ? ' · RANGO ' + rk : '')) : esc(tr.subtitle);
         if (sc) medals = '<span class="tiMedal" title="Pista superada">✓</span>';
-      } else if (M.special && CH && CH.SECTIONS[k]) { name = CH.SECTIONS[k].title; main = 'PERSECUCIÓN'; }
+      // V61: solo LA CALZADA es persecución. Huentitán y Metro L3 también son `special` y antes mostraban «ARRANQUE ·
+      // AVENIDA ALCALDE · PERSECUCIÓN» (el primer tramo de la Calzada).
+      } else if (M.id === 'calzada' && CH && CH.SECTIONS[k]) { name = CH.SECTIONS[k].title; main = 'PERSECUCIÓN'; }
       else {
         const ch = def.storyIndex >= 0 ? ST.CHAPTERS[def.storyIndex] : null;
         name = (ch && ch.title) || def.label;
@@ -790,7 +794,7 @@
         (e.missingKeys && e.missingKeys.length ? '<br><small>Faltan: ' + e.missingKeys.map((k) => esc(k.name.toLowerCase()) + ' (' + esc(k.world.replace(/^MISIÓN \d+ · /, '').toLowerCase()) + ', parada ' + k.tramo + ')').join(' · ') + '. Están en los cuartos secretos.</small>' : '');
       const cs = s.contracts, contractLine = cs && cs.total ? '<br><b>MISIONES CUMPLIDAS: ' + cs.main + ' / ' + cs.total + ' · OPCIONALES: ' + cs.bonus + ' / ' + cs.total + '</b>' : '';
       const ob = e.parafallsObby;
-      const obbyLine = ob ? '<br><b>DESAFÍO ROBLOX OBBY (' + ob.obbyRank + ' · ' + ob.pct + '%):</b> Balizas ' + ob.beaconsLit + '/' + ob.beaconsTotal + ' · Aros ' + ob.ringsGot + '/' + ob.ringsTotal + ' · Cajas ' + ob.dropsOpen + '/' + ob.dropsTotal + ' · Talleres ' + ob.buildsDone + '/3' + (ob.bestStreak >= 2 ? ' · Racha máx. ' + ob.bestStreak : '') : '';
+      const obbyLine = ob ? '<br><b>DESAFÍO OBBY BLOX (' + ob.obbyRank + ' · ' + ob.pct + '%):</b> Balizas ' + ob.beaconsLit + '/' + ob.beaconsTotal + ' · Aros ' + ob.ringsGot + '/' + ob.ringsTotal + ' · Cajas ' + ob.dropsOpen + '/' + ob.dropsTotal + ' · Talleres ' + ob.buildsDone + '/3' + (ob.bestStreak >= 2 ? ' · Racha máx. ' + ob.bestStreak : '') : '';
       const eo = e.espacialOrbital;
       const orbitalLine = eo ? '<br><b>DESAFÍO ORBITAL (' + eo.rank + ' · ' + eo.pct + '%):</b> Células ' + eo.cellsGot + '/' + eo.cellsTotal + ' · Aros ' + eo.ringsHit + '/' + eo.ringsTotal + ' · Antenas ' + eo.satsActive + '/' + eo.satsTotal + (eo.meteorsParried ? ' · Meteoritos ' + eo.meteorsParried : '') + (eo.maxStreak >= 2 ? ' · Racha máx. ' + eo.maxStreak : '') : '';
       const ep = e.escuelaPosada;

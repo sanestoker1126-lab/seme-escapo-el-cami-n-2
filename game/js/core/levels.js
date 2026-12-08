@@ -1162,7 +1162,8 @@
   const LEVEL_SEQUENCE = [
     {
       id: 'escuela', label: 'LA ESCUELA', file: 'assets/scenes/school_miguel_hidalgo/01_aulas_superiores.webp', map: SCHOOL_MAP, art: 'painted', stairsPainted: true, skin: 'concrete',
-      tint: 0xffffff, wash: 0x244a4b, shade: 0.035, theme: 'escuela', room: 'sotano',
+      // V61 · Horario canónico: la posada terminó a las 21:22, así que la escuela se juega de noche (antes, cielo de mediodía).
+      tint: 0x7d8cc0, wash: 0x0c1636, shade: 0.16, theme: 'escuela', room: 'sotano', night: true,
       foes: ['rat'], obstacles: ['crate', 'spikes'], foeBudget: 3, obstacleBudget: 2, sideFoes: 1,
       boss: { kind: 'dog', name: 'PERRO FURIOSO', hp: 4 },
       tutorial: true, music: 0, secret: 'aula_escolar'
@@ -1177,7 +1178,7 @@
     },
     {
       id: 'escuela_vecina', label: 'EL PATIO DE LA SECUNDARIA', file: 'assets/scenes/school_miguel_hidalgo/02_patio_escolar.webp', map: PATIO_MAP, skin: 'concrete',
-      tint: 0xcdd8db, wash: 0x52664d, shade: 0.075, theme: 'escuela', room: 'sotano',
+      tint: 0x7787b8, wash: 0x0d1838, shade: 0.17, theme: 'escuela', room: 'sotano', night: true,
       foes: ['rat', 'kid', 'dog', 'chile'], obstacles: ['spark', 'spikes', 'crate', 'pot'], foeBudget: 6, obstacleBudget: 4, sideFoes: 2,   // V58.2: + el niño de las piedras
       boss: { kind: 'chile', name: 'CHILE DE LA SECUNDARIA', hp: 4 }, music: 2
     },
@@ -1195,7 +1196,7 @@
     },
     {
       id: 'escuela_ruinas', label: 'PASILLOS DE LA ESCUELA BAJO LA LLUVIA', file: 'assets/scenes/school_miguel_hidalgo/03_conserjeria_entrada.webp', map: PASILLOS_MAP, skin: 'concrete',
-      tint: 0xaabda6, wash: 0x304b36, shade: 0.19, theme: 'escuela', room: 'sotano',
+      tint: 0x7f8fb0, wash: 0x0e1a33, shade: 0.2, theme: 'escuela', room: 'sotano', night: true,
       foes: ['bat', 'kid', 'chile', 'dog', 'rat'], obstacles: ['spikes', 'spark', 'crate', 'puddle'], foeBudget: 7, obstacleBudget: 5, sideFoes: 3,   // V58.2: + el niño
       // V58.7: el jefe de los pasillos es El Maestro Enojón (antes el Perro Guardián, un perro bravo).
       boss: { kind: 'maestro', name: 'EL MAESTRO ENOJÓN', hp: 6 }, music: 5

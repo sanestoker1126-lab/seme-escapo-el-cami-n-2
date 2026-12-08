@@ -40,13 +40,14 @@ test('cada fondo nuevo tiene PNG fuente válido y WebP optimizado incluido en la
   }
 });
 
-test('V60.16.0 renueva la versión del juego, los módulos cambiados y la caché PWA', () => {
+test('V60.16.0 → V61.0.0: versión del juego, módulos cambiados y caché PWA al día', () => {
   const html = fs.readFileSync(path.join(ROOT, 'Se_Me_Fue_El_Camion.html'), 'utf8');
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.equal(NS.CONFIG.version, '60.16.0');
-  assert.match(sw, /CACHE_PREFIX \+ '60\.16\.0'/);
-  for (const file of ['js/core/config.js', 'js/core/huentitan_metro.js', 'js/core/game.js', 'js/app/render.js', 'js/app/audio.js', 'js/app/ui.js', 'js/app/main.js']) {
-    assert.ok(html.includes('<script src="' + file + '?v=60.16.0"></script>'), 'HTML: ' + file);
-    assert.ok(sw.includes('"' + file + '?v=60.16.0"'), 'PWA: ' + file);
+  assert.equal(NS.CONFIG.version, '61.0.0');
+  assert.match(sw, /CACHE_PREFIX \+ '61\.0\.0'/);
+  // V61.0.0 volvió a cambiar config.js, game.js, render.js y ui.js; los demás módulos de V60.16.0 siguen igual.
+  for (const [file, v] of [['js/core/config.js', '61.0.0'], ['js/core/huentitan_metro.js', '60.16.0'], ['js/core/game.js', '61.0.0'], ['js/app/render.js', '61.0.0'], ['js/app/audio.js', '60.16.0'], ['js/app/ui.js', '61.0.0'], ['js/app/main.js', '60.16.0']]) {
+    assert.ok(html.includes('<script src="' + file + '?v=' + v + '"></script>'), 'HTML: ' + file);
+    assert.ok(sw.includes('"' + file + '?v=' + v + '"'), 'PWA: ' + file);
   }
 });

@@ -29,8 +29,9 @@ test('selector DOM: 5 mundos + 4 misiones especiales (34 paradas/pistas) habilit
   const ui=N.UI.createUI({click(){},start(m,t){calls.push([m,t])}}), G=N.Game.createGame({}), before=structuredClone(G.save);
   ui.paintMenu(G,{freeSelect:false,difficulty:'normal'});
   const counts=[];
-  // V58.8.24 / V60.7.0 / V60.16.0: LA CALZADA, PISTA DE CROSS, BARRANCA DE HUENTITÁN y METRO LÍNEA 3 entre M2 y M3.
-  const starts=[0,1,'calzada','motocross','huentitan','metro_l3',2,3,4];
+  // V61: orden de la historia (M1, M2, LA CALZADA, M3, M4, M5) y al final la fila EXTRAS · DESAFÍOS
+  // (PISTA DE CROSS, BARRANCA DE HUENTITÁN y METRO LÍNEA 3).
+  const starts=[0,1,'calzada',2,3,4,'motocross','huentitan','metro_l3'];
   assert.equal(nodes.get('missions').children.length,starts.length);
   starts.forEach((m,c)=>{
    const button=nodes.get('missions').children[c];assert.equal(button.disabled,false);button.onclick();
@@ -39,6 +40,6 @@ test('selector DOM: 5 mundos + 4 misiones especiales (34 paradas/pistas) habilit
    // primer toque. Cada parada empieza exactamente una vez.
    stops.forEach((s,t)=>{assert.equal(s.disabled,false);const n=calls.length;s.onclick();if(calls.length===n)s.onclick();assert.equal(calls.length,n+1);assert.deepEqual(calls.at(-1),[m,t]);});
   });
-  assert.deepEqual(counts,[3,14,5,3,1,1,3,1,3]);assert.equal(calls.length,34);assert.deepEqual(G.save,before);
+  assert.deepEqual(counts,[3,14,5,3,1,3,3,1,1]);assert.equal(calls.length,34);assert.deepEqual(G.save,before);
  }finally{delete global.document;}
 });

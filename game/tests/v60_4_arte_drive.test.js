@@ -125,12 +125,12 @@ test('Luna y mar: con el arte listo usan las hojas pintadas; sin él, lo dibujad
   } finally { NS.Render = saved; }
 });
 
-test('V60.4.0: el arte sigue precargado mientras página y caché global usan V60.16.0', () => {
+test('V60.4.0: el arte sigue precargado mientras página y caché global usan V61.0.0', () => {
   const html = read('Se_Me_Fue_El_Camion.html'), sw = read('sw.js');
-  assert.equal(NS.CONFIG.version, '60.16.0');
-  assert.match(sw, /CACHE_PREFIX \+ '60\.16\.0'/);
-  assert.ok(html.includes('<script src="js/core/config.js?v=60.16.0"></script>'));
-  assert.ok(sw.includes('"js/core/config.js?v=60.16.0"'));
+  assert.equal(NS.CONFIG.version, '61.0.0');
+  assert.match(sw, /CACHE_PREFIX \+ '61\.0\.0'/);
+  assert.ok(html.includes('<script src="js/core/config.js?v=61.0.0"></script>'));
+  assert.ok(sw.includes('"js/core/config.js?v=61.0.0"'));
   for (const [f, v] of [['js/app/depth_layers.js', '60.9.0'], ['js/app/chase_render.js', '60.4.0']]) {
     assert.ok(html.includes('<script src="' + f + '?v=' + v + '"></script>'), f);
     assert.ok(sw.includes('"' + f + '?v=' + v + '"'), 'sw: ' + f);

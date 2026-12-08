@@ -105,6 +105,8 @@
 /* Recuerdo: tono sepia sobre el fondo (capa de color), viñeta, sello y reparto entonado. */
 .toxi-tint{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
 .toxi-memoria .toxi-tint{display:block;background:#a27b4a;mix-blend-mode:color;opacity:.62}
+/* V61 · Noche (horario canónico): el mismo «multiplicar por azul» que la escuela en el juego, con el cielo más oscuro arriba. */
+.toxi-noche .toxi-tint{display:block;background:linear-gradient(180deg,#273158 0%,#5f6da8 48%,#7482ba 100%);mix-blend-mode:multiply;opacity:1}
 .toxi-fx.fx-recuerdo{background:radial-gradient(ellipse at 50% 55%,transparent 42%,rgba(46,26,8,.62) 100%)}
 .toxi-fx.fx-recuerdo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(255,240,210,.06) 37px 38px,transparent 38px 113px);animation:toxiFilm .9s steps(3) infinite}
 @keyframes toxiFilm{0%{background-position:0 0}33%{background-position:-41px 0}66%{background-position:23px 0}100%{background-position:0 0}}

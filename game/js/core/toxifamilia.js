@@ -51,23 +51,32 @@
         { who: 'DOÑA TÓXICA', tone: 'toxica', text: 'La Calzada Olímpica es un hervidero de patrullas y cárteles locales.' },
         { who: 'ESTOKER', tone: 'estoker', text: 'Si no llega antes de la medianoche, la leyenda termina antes de empezar.' }
       ] },
-    { id: 'e2_mercado', tag: 'ESCENA 2 · MERCADO SAN JUAN DE DIOS · CALLE ALDAMA', title: 'LA ODISEA URBANA', layout: 'dialogo',
+    /* V61 · De vuelta en el salón (mismo fondo que la primera escena): el objetivo se enciende antes de subir a la azotea.
+       Antes esta escena iba en la puerta de la escuela, y del portón se saltaba a la azotea. El HUD (fx 'hud') ya escribe
+       el objetivo y «INSERT COIN / PRESS START»: el recuadro no lo repite ni narra el efecto. */
+    { id: 'e3_start', tag: 'ESCUELA · EL SALÓN', title: 'EL FRENTE CONJUNTO',
+      text: 'Sofía truena los nudillos.',
+      background: 'assets/backgrounds/secretos/aula_escolar_oculta.webp', layout: 'dialogo', durationMs: 9000, fx: ['noche', 'hud'],
+      cast: [SOFIA({ sprite: 'assets/player/variants/uniforme/idle_01.png', scale: 1.25, x: 50, label: false }), LUNA({ bottom: 0, x: 30, label: false }), MORITA({ bottom: 0, x: 70, label: false })],   // V58.6: en la escuela, uniforme
+      }
+  ];
+
+  /* V61 · Llegada al centro (guion, escena 2): Sofía ya trae ropa de calle y llueve, así que estas tres escenas van al
+     llegar a Guadalajara (después de cambiarse en el camión) y no en el prólogo, donde saltaban de la escuela al mercado
+     y de vuelta a la escuela. «Los objetos que perdí en la huida» ya pasó: los perdió bajando por la escuela. */
+  const LLEGADA_MERCADO = [
+    { id: 'e2_mercado', tag: 'MERCADO SAN JUAN DE DIOS · CALLE ALDAMA', title: 'LA ODISEA URBANA', layout: 'dialogo',
       text: 'Lluvia intensa sobre el mercado. Sofía, empapada pero con mirada desafiante, ajusta las correas de su mochila. Siluetas de pandilleros bloquean los callejones. Sobre los tejados, Luna y Morita brillan con un aura sutil: listas para interceptar francotiradores o activar trampas del entorno.',
       background: [GDL + 'mercado_parque/02_arquitectura_anclada.webp', GDL + 'mercado_parque/01_nubes_reales.webp', GDL + 'mercado_parque/00_cielo_degradado.webp'],
-      durationMs: 10000, fx: 'lluvia', cast: [SOFIA({ looks: CALLE('idle_01') }), LUNA({ x: 16, perch: true, entrance: 'enter-fade' }), MORITA({ x: 83, perch: true, entrance: 'enter-fade' })] },
+      durationMs: 10000, fx: ['lluvia', 'noche'], cast: [SOFIA({ looks: CALLE('idle_01') }), LUNA({ x: 16, perch: true, entrance: 'enter-fade' }), MORITA({ x: 83, perch: true, entrance: 'enter-fade' })] },
     { id: 'e2_voz', tag: 'SOFÍA · VOZ EN OFF', title: 'NO SABEN LO QUE LLEVO', layout: 'dialogo',
       text: '«Piensan que solo soy una estudiante que perdió el camión. No saben lo que llevo en la mochila.»',
       background: [GDL + 'mercado_parque/02_arquitectura_anclada.webp', GDL + 'mercado_parque/00_cielo_degradado.webp'],
-      durationMs: 8000, fx: 'lluvia', cast: [SOFIA({ looks: CALLE('land_01'), scale: 1.35, entrance: 'enter-rise' })] },
-    { id: 'e2_usb', tag: 'SOFÍA · CLOSE-UP A LA MOCHILA (ZUMBIDO)', title: 'SEIS LLAVES ENCRIPTADAS', layout: 'dialogo',
+      durationMs: 8000, fx: ['lluvia', 'noche'], cast: [SOFIA({ looks: CALLE('land_01'), scale: 1.35, entrance: 'enter-rise' })] },
+    { id: 'e2_usb', tag: 'SOFÍA · LA MOCHILA', title: 'SEIS LLAVES ENCRIPTADAS', layout: 'dialogo',
       text: '«Seis memorias USB. Seis llaves encriptadas. Recuperar los objetos que perdí en la huida no es capricho… es la única forma de abrir las puertas de máxima seguridad.»',
       background: [GDL + 'barrios_inferiores/02_arquitectura_anclada.webp', GDL + 'barrios_inferiores/00_cielo_degradado.webp'],
-      durationMs: 11000, fx: 'lluvia', cast: [SOFIA({ looks: CALLE('run_02'), x: 46, entrance: 'enter-left' }), LUNA({ bottom: 14, x: 18 }), MORITA({ bottom: 14, x: 78 })] },
-    { id: 'e3_start', tag: 'ESCENA 3 · EL FRENTE CONJUNTO', title: 'OBJETIVO: CRUZA LA CIUDAD. RECUPERA LAS 6 LLAVES. SOBREVIVE.',
-      text: 'Sofía truena los nudillos. El HUD de combate parpadea y se enciende línea por línea.\n[ INSERT COIN / PRESS START ]',
-      background: 'assets/scenes/school_pro/school_exit_facade.webp', layout: 'dialogo', durationMs: 9000, fx: 'hud',
-      cast: [SOFIA({ sprite: 'assets/player/variants/uniforme/idle_01.png', scale: 1.4, x: 50 }), LUNA({ bottom: 14, x: 22 }), MORITA({ bottom: 14, x: 77 })],   // V58.6: en la escuela, uniforme
-      }
+      durationMs: 11000, fx: ['lluvia', 'noche'], cast: [SOFIA({ looks: CALLE('run_02'), x: 46, entrance: 'enter-left' }), LUNA({ bottom: 14, x: 18 }), MORITA({ bottom: 14, x: 78 })] }
   ];
 
   const EPILOGUE = [
@@ -187,11 +196,13 @@
   ];
 
   /* Transición visual solicitada: escuela → camión → centro de Guadalajara.
-     No forma parte del guion fuente ni añade diálogo; reutiliza fondos y sprites activos. */
+     Las tres primeras escenas no forman parte del guion fuente ni añaden diálogo; reutilizan fondos y sprites activos.
+     V61: les siguen las escenas del mercado del guion (LLEGADA_MERCADO), ya con ropa de calle.
+     V61: todo el trayecto es la misma noche (salida 21:40) y los fondos son de atardecer: llevan fx 'noche'. */
   const GDL_TRANSITION = [
     // V58.8.38: formato de diálogo (texto arriba): el recuadro grande de abajo tapaba a Sofía y a Luna en la reja.
     { id: 'gdl_salida', tag: 'TRANSICIÓN · ESCUELA BENITO JUÁREZ', title: 'SALIDA DE LA ESCUELA', layout: 'dialogo',
-      background: 'assets/scenes/school_pro/school_exit_facade.webp', text: '', durationMs: 4200,
+      background: 'assets/scenes/school_pro/school_exit_facade.webp', fx: 'noche', text: '', durationMs: 4200,
       cast: [
         { name: 'SOFÍA', frames: ['assets/player/variants/uniforme/run_01.png', 'assets/player/variants/uniforme/run_02.png',
           'assets/player/variants/uniforme/run_03.png', 'assets/player/variants/uniforme/run_04.png'],
@@ -200,13 +211,13 @@
         LUNA({ x: 17, bottom: 2, scale: 0.52 }), MORITA({ x: 82, bottom: 2, scale: 0.52 })
       ] },
     { id: 'gdl_camion', tag: 'TRAYECTO · RUMBO AL CENTRO', title: 'RUMBO A GUADALAJARA', layout: 'dialogo',
-      background: 'assets/scenes/guadalajara_pro_v2/transit_street.webp',
+      background: 'assets/scenes/guadalajara_pro_v2/transit_street.webp', fx: 'noche',
       backgroundMotion: 'travel', text: '', durationMs: 5000,
       cast: [{ name: 'CAMIÓN ESCOLAR', frames: ['assets/scenes/school_pro/school_bus.png'], label: false,
         x: 3, bottom: 3, scale: 2.05, entrance: 'enter-left',
         anim: [{ f: [0], ms: 4800, to: 93 }] }] },
     { id: 'gdl_llegada', tag: 'DESTINO · CENTRO DE GUADALAJARA', title: '¡AL CENTRO!', layout: 'dialogo',
-      background: 'assets/scenes/guadalajara_pro_v2/transit_street.webp',
+      background: 'assets/scenes/guadalajara_pro_v2/transit_street.webp', fx: 'noche',
       // V58.8.30: en el camión se cambia el uniforme por su ropa de calle, la misma con la que se juega Guadalajara.
       text: 'En el camión, Sofía cambió el uniforme por su ropa de calle: en el centro nadie debe reconocerla.', durationMs: 4600,
       cast: [
@@ -255,13 +266,14 @@
         hija({ sprite: SOFIA_ROBLOX[11] })],
       lines: [{ who: 'PAPITO ESTOKER', tone: 'estoker', text: 'Mira mis manos, Sofi. Los niños que se quedaron jugando aquí ahora vigilan las cascadas.' },
         { who: 'SOFÍA', tone: 'sofia', text: 'Voy a cruzar con Luna y Morita. Encontraremos a los niños, papá.' }] },
-    { id: 'pf_llegada', tag: 'MISIÓN PARAFALLS · ROBLOX', title: 'LA PRIMERA CASCADA',
+    // V61: los textos que ve la jugadora dicen «mundo de bloques» / «Blox», sin la marca; arte, ids y archivos igual.
+    { id: 'pf_llegada', tag: 'MISIÓN PARAFALLS · MUNDO DE BLOQUES', title: 'LA PRIMERA CASCADA',
       layout: 'dialogo', text: '', background: PF + 'forest_approach.webp',
       // V58.8.30: Sofía con el diseño oficial (el final de su hoja de transformación), no el del atlas jugable anterior.
       cast: [papi({ sprite: ARR + 'estoker_11.webp', x: 16 }), hija({ sprite: SOFIA_ROBLOX[11], x: 48, scale: 1.12 }),
         { name: 'LUNA', frames: [PF + 'luna_idle_00.png', PF + 'luna_idle_01.png'], x: 72, scale: .55, fps: 3, label: false, entrance: 'enter-fade' },
         { name: 'MORITA', frames: [PF + 'morita_idle_00.png', PF + 'morita_idle_01.png'], x: 90, scale: .55, fps: 3, label: false, entrance: 'enter-fade' }],
-      lines: [{ who: 'SOFÍA', tone: 'sofia', text: '¡Wow! ¡Estamos dentro del mundo de Roblox!' }] }
+      lines: [{ who: 'SOFÍA', tone: 'sofia', text: '¡Wow! ¡Estamos dentro del mundo de bloques!' }] }
   ];
 
   /* V58.8.24 · MISIÓN ESPECIAL · LA CALZADA. Une el final de Guadalajara (Plaza de las Jacarandas) con el mar: Sofía
@@ -364,14 +376,17 @@
     return { id, arrival: mission, tag: 'LLEGADA · ' + ['ESCUELA','GUADALAJARA','EL SUBMARINO','ESPACIO','PARAFALLS'][mission],
       title, text, layout: 'dialogo', durationMs: 4300, cast: [] };
   }
-  SCENES.unshift({ id: 'esc_aula_inicio', tag: 'ESCUELA · FIN DE CLASES', title: '¡SONÓ LA CAMPANA!', layout: 'dialogo',
-    background: 'assets/backgrounds/secretos/aula_escolar_oculta.webp', durationMs: 5200, text: 'Sofía sale del salón con Luna y Morita. Tiene que alcanzar el camión.',
+  // V61 · Horario canónico (posada larga): la campana suena a las 21:22, el portón cierra a las 21:30, la última Ruta 6
+  // sale a las 21:40 y a las 21:45 la Toxifamilia ya sabe que «se le fue la Ruta 6» (reloj de la base). Medianoche: Puente Grande.
+  SCENES.unshift({ id: 'esc_aula_inicio', tag: 'VIERNES · 21:22 · FIN DE LA POSADA', title: '¡SONÓ LA CAMPANA!', layout: 'dialogo',
+    background: 'assets/backgrounds/secretos/aula_escolar_oculta.webp', fx: 'noche', durationMs: 5200, text: 'La posada de la escuela se alargó. Sofía sale del salón con Luna y Morita: tiene que alcanzar la Ruta 6.',
     cast: [
       { name: 'SOFÍA', frames: ['idle_01','run_01','run_02','run_03','run_04'].map(f=>'assets/player/variants/uniforme/'+f+'.png'), x: 26, bottom: 0, scale: 1.1, entrance: 'enter-fade', anim: [{f:[0],ms:850},{f:[1,2,3,4],fps:7,ms:2700,to:65},{f:[0],ms:60000}] },
       { name:'LUNA', frames:[...CAT_WALK('luna'),...CAT_IDLE('luna')], x:12,bottom:0,scale:.48,entrance:'enter-fade',anim:[{f:[0,1,2,3],fps:7,ms:3550,to:51},{f:[4,5,6,7,8,9],fps:4,ms:60000}] },
       { name:'MORITA', frames:[...CAT_WALK('morita'),...CAT_IDLE('morita')], x:40,bottom:0,scale:.48,entrance:'enter-fade',anim:[{f:[0,1,2,3],fps:7,ms:3550,to:79},{f:[4,5,6,7,8,9],fps:4,ms:60000}] }
     ] });
-  SCENES.push(Object.assign(arrival('esc_azotea', 0, 'LA AZOTEA DE LA ESCUELA', 'La campana acaba de sonar. Sofía alcanza la azotea y busca el columpio junto a la barda.'), { nextMission: { mission: 0, tramo: 0 } }));
+  SCENES.push(Object.assign(arrival('esc_azotea', 0, 'LA AZOTEA DE LA ESCUELA', 'Por la escalera no llega a tiempo. Sofía sube a la azotea y busca el columpio junto a la barda.'), { nextMission: { mission: 0, tramo: 0 } }));
+  GDL_TRANSITION.push(...LLEGADA_MERCADO);
   GDL_TRANSITION.push(arrival('gdl_terraza', 1, 'SOBRE EL CENTRO', 'Ya en el centro, Sofía sale a la terraza. La primera bajada pasa sobre los arcos.'));
   MARINO.push(arrival('mar_orilla', 2, 'A LA ORILLA', 'Sofía se detiene en la roca con las gatas. El traje de buceo entra en acción al sumergirse.'));
   ESPACIO.push(arrival('orbita_cubierta', 3, 'PRIMEROS PASOS EN LA LUNA', 'Sofía pisa la cubierta con el traje espacial. Desde aquí puede bajar a las pasarelas en gravedad lunar.'));
@@ -381,7 +396,7 @@
   const CONTACTS = {
     esc_aula_inicio: [1520,855,285,1450,764],
     e2_mercado: [1536,864,80,1450,841], e2_voz: [1536,864,100,1436,841],
-    e2_usb: [1536,864,70,1466,816], e3_start: [1521,365,70,1451,353],
+    e2_usb: [1536,864,70,1466,816], e3_start: [1520,855,285,1450,764],
     pc_reja: [1536,864,90,1446,816], pc_apagon: [1536,864,90,1446,816],
     m1_isla: [971,405,161,490,272], m2_recuerdo: [1600,667,35,317,491],
     m3_tiburones: [1600,667,1100,1510,413], m6_bucear: [971,405,311,469,246],
@@ -402,7 +417,8 @@
     return typeof path === 'string' && assetPattern.test(path) &&
       !path.split('/').includes('..');
   }
-  const FX = new Set(['lluvia', 'monitores', 'hud', 'apagon', 'legend', 'recuerdo', 'burbujas', 'niebla']);
+  // V61: 'noche' gradúa de noche un fondo pintado de día (horario canónico: la escuela se deja después de las 21:22).
+  const FX = new Set(['lluvia', 'monitores', 'hud', 'apagon', 'legend', 'recuerdo', 'burbujas', 'niebla', 'noche']);
   const BACKGROUND_MOTIONS = new Set(['travel']);
   // V58.6: 'sombras' = apertura en penumbra (siluetas a contraluz, subtítulos abajo, se ilumina quien habla).
   const LAYOUTS = new Set(['dialogo', 'sombras']);

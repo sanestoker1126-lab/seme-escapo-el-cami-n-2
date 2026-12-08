@@ -18,8 +18,10 @@ function game(mission = 1, difficulty = 'normal') {
 }
 
 test('la transición escuela–Guadalajara valida escenas breves, visuales y sin diálogo atribuido al guion', () => {
-  const scenes = T.validate(T.GDL_TRANSITION);
-  assert.deepEqual(scenes.map((s) => s.id), ['gdl_salida', 'gdl_camion', 'gdl_llegada', 'gdl_terraza']);
+  const all = T.validate(T.GDL_TRANSITION);
+  // V61: tras cambiarse en el camión vienen las escenas del mercado del guion (llueve, ropa de calle); después, la terraza.
+  assert.deepEqual(all.map((s) => s.id), ['gdl_salida', 'gdl_camion', 'gdl_llegada', 'e2_mercado', 'e2_voz', 'e2_usb', 'gdl_terraza']);
+  const scenes = all.filter((s) => s.id.startsWith('gdl_'));   // las escenas propias de la transición (no son del guion)
   assert.ok(scenes.every((s) => s.durationMs >= 4000 && s.durationMs <= 5000));
   assert.ok(scenes.every((s) => s.lines === null));
   assert.equal(scenes[0].backgrounds[0], 'assets/scenes/school_pro/school_exit_facade.webp');
