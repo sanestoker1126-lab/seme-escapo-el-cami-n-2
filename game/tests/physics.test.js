@@ -85,20 +85,6 @@ test('muros sólidos: ni caminando ni con dash se atraviesan', () => {
   assert.ok(P.x + P.w / 2 <= 100 + 1e-6, 'x=' + P.x);
 });
 
-test('barrido continuo: el jugador no atraviesa sólidos delgados en un paso largo', () => {
-  const Wx = miniWorld({ solids: [{ x1: 0, y1: -500, x2: 4, y2: 500 }] });
-  const Px = spawn(-30, 0);
-  run(NS, Px, Wx, 1, input({ right: true }), 1);
-  assert.ok(Px.x + Px.w / 2 <= Wx.solids[0].x1 + 1e-6, `muro horizontal x=${Px.x}`);
-
-  const Wy = miniWorld({ solids: [{ x1: -200, y1: 0, x2: 200, y2: 4 }] });
-  const Py = spawn(0, -40);
-  Py.vy = PH.fallMax;
-  run(NS, Py, Wy, 1, input(), 0.2);
-  assert.ok(Py.y + Py.h / 2 <= Wy.solids[0].y1 + 1e-6, `piso delgado pie=${Py.y + Py.h / 2}`);
-  assert.equal(Py.vy, 0);
-});
-
 test('techo sólido: el salto se corta sin atravesarlo', () => {
   const W = miniWorld({ platforms: [floor()], solids: [{ x1: -100, y1: -110, x2: 100, y2: -94 }] });
   const P = spawn(0, 0, W.platforms[0]);

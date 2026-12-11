@@ -1,6 +1,6 @@
 // Cargador común: ejecuta los módulos de js/core en el ámbito global de Node, igual que en el navegador.
 const path = require('path');
-const ORDER = ['util', 'config', 'levels', 'story', 'physics', 'enemies', 'obstacles', 'world', 'game'];
+const ORDER = ['util', 'config', 'parafalls_data', 'levels', 'story', 'physics', 'enemies', 'obstacles', 'contracts', 'upgrades', 'progress', 'world', 'parafalls_builds', 'parafalls_roblox', 'espacial_orbital', 'escuela_posada', 'guadalajara_tapatio', 'submarino_abisal', 'huentitan_metro', 'game', 'chase', 'motocross', 'interp'];
 let loaded = false;
 function load() {
   if (!loaded) {
